@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MafiaNet — Browser Mafia</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="brand-mark">M</span><div><strong>MAFIANET</strong><small>Social deduction · TCP / WebSocket</small></div></div><div id="connection" class="connection offline">● Offline</div></header>
+  <main>
+    <section id="entry" class="screen entry-screen">
+      <div class="hero"><div class="eyebrow">ONE CITY. ONE NIGHT. NO TRUST.</div><h1>Trust is a<br><em>dangerous</em> game.</h1><p>Create a room, invite your friends, and find the Mafia before they find you.</p></div>
+      <form id="joinForm" class="panel join-panel"><h2>Enter the game</h2><label>Nickname<input id="nickname" maxlength="18" placeholder="e.g. Said" required></label><label>Room code<input id="roomCode" maxlength="8" value="SEJONG" required></label><button class="primary" type="submit">Join room <span>→</span></button><p class="hint">4–10 players · No account required</p></form>
+    </section>
+    <section id="lobby" class="screen hidden">
+      <div class="section-heading"><div><div class="eyebrow">WAITING ROOM</div><h1>The lobby</h1></div><div class="room-chip">ROOM <strong id="lobbyCode">—</strong></div></div>
+      <div class="layout"><div class="panel"><div class="panel-heading"><h2>Players</h2><span id="playerCount" class="count">0 / 10</span></div><div id="lobbyPlayers" class="player-list"></div><div class="host-note">The host can start once at least four players have joined.</div><button id="startButton" class="primary full" disabled>Start game <span>→</span></button></div><aside class="panel rules"><div class="eyebrow">HOW TO PLAY</div><h2>Find the Mafia.</h2><p>Each night, the Mafia chooses someone to eliminate. The Doctor protects one person, while the Detective investigates a suspect.</p><p>During the day, discuss and vote to eliminate someone you believe is Mafia.</p><div class="role-key"><span>♟ Mafia</span><span>✚ Doctor</span><span>⌕ Detective</span><span>♙ Villager</span></div></aside></div>
+    </section>
+    <section id="game" class="screen hidden">
+      <div class="game-heading"><div><div class="eyebrow" id="phaseEyebrow">GAME IN PROGRESS</div><h1 id="phaseTitle">Night phase</h1></div><div class="room-chip">ROOM <strong id="gameCode">—</strong></div><div class="phase-timer" id="phaseTimer">--:--</div></div>
+      <div class="game-grid">
+        <div class="main-column">
+          <div id="roleCard" class="role-card"><div class="eyebrow">YOUR SECRET ROLE</div><div id="roleIcon" class="role-icon">?</div><h2 id="roleName">Waiting…</h2><p id="roleDescription">Your role will appear here.</p><div id="allies" class="allies"></div></div>
+          <div class="panel action-panel"><div class="panel-heading"><h2 id="actionTitle">Your move</h2><span id="actionHint" class="muted">Choose a player</span></div><div id="actionTargets" class="target-grid"></div></div>
+          <div class="panel chat-panel"><div class="panel-heading"><h2>City chat</h2><span id="chatMode" class="muted">PUBLIC</span></div><div id="chatLog" class="chat-log"></div><form id="chatForm" class="chat-form"><input id="chatInput" maxlength="500" placeholder="Send a message…"><button type="submit" aria-label="Send">↑</button></form></div>
+        </div>
+        <aside class="panel roster-panel"><div class="panel-heading"><h2>Players</h2><span id="aliveCount" class="count">0 alive</span></div><div id="gamePlayers" class="player-list"></div><div class="event-feed"><div class="eyebrow">CITY FEED</div><div id="eventLog"></div></div></aside>
+      </div>
+    </section>
+    <section id="gameOver" class="screen hidden"><div class="panel end-panel"><div class="eyebrow">THE CITY HAS SPOKEN</div><div id="winnerIcon" class="role-icon">♜</div><h1 id="winnerTitle">Game over</h1><p id="winnerText"></p><div id="finalRoles" class="final-roles"></div><button id="lobbyButton" class="primary">Return to lobby →</button></div></section>
+  </main>
+  <div id="toast" class="toast hidden"></div><script src="/client.js"></script>
+</body></html>
