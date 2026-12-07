@@ -9,15 +9,15 @@ MafiaNet Browser is a small browser-based multiplayer Mafia game. The Python ser
 
 > **Important:** This is a classroom implementation of the WebSocket protocol sufficient for the included client. It supports text frames, close, ping/pong and payload lengths up to 64 KiB. It intentionally rejects fragmented frames and does not claim to be a production-grade general-purpose WebSocket server.
 
-## 1. Team details — complete before submission
+## 1. Team details — Team 3
 
-| Member | Student ID | Actual contribution |
+| Member | Student ID | Assigned responsibility / review owner |
 |---|---|---|
-| REPLACE WITH FULL NAME | REPLACE | REPLACE WITH WORK ACTUALLY COMPLETED |
-| REPLACE WITH FULL NAME | REPLACE | REPLACE WITH WORK ACTUALLY COMPLETED |
-| REPLACE WITH FULL NAME | REPLACE | REPLACE WITH WORK ACTUALLY COMPLETED |
+| HAYITOV SAIDUMARBEK KHUSHVAKT UGL | 24013661 | Main coordinator (MC); coordinate the project, review the overall architecture and integration, maintain the protocol/project documentation, and lead the live demonstration. |
+| RAMAZAN ZAGYPAR | 24013669 | Review and explain the networking layer in `server.py`: TCP connection handling, HTTP responses, WebSocket upgrade/frame handling, and client connection management. |
+| URALOV DAMIRJON ALISHEROVICH | 25013378 | Review and explain game behavior in `game.py` and the browser UI in `static/`; run functional checks for roles, phases, actions, chat, and voting. |
 
-Update `team_info.py` and this table with real information. Do not claim a contribution that the person did not complete.
+These are the team's assigned responsibility areas for review and presentation. Each member should inspect the relevant files, verify the behavior they will explain, and be able to answer questions about that area. The project was developed with AI assistance; do not describe AI-generated implementation as individually hand-written work.
 
 ## 2. Run the project
 
